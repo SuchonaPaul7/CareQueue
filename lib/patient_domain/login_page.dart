@@ -87,8 +87,8 @@ class _LoginPageState extends State<LoginPage> {
                             Text(
                               'CareQueue',
                               style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
+                                fontSize: 28,
+                                fontWeight: FontWeight.w800,
                                 color: isDark ? Colors.white : const Color(0xFF1E293B),
                               ),
                             ),

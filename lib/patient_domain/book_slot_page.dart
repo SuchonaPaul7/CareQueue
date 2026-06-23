@@ -99,6 +99,8 @@ class _BookSlotPageState extends State<BookSlotPage> {
     int daysInMonth = DateUtils.getDaysInMonth(_currentMonth.year, _currentMonth.month);
     int firstDayOffset = DateTime(_currentMonth.year, _currentMonth.month, 1).weekday % 7;
 
+    const List<String> weekDays = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -122,6 +124,22 @@ class _BookSlotPageState extends State<BookSlotPage> {
               ),
             ],
           ),
+          const SizedBox(height: 8),
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: weekDays.map((day) =>
+                Expanded(
+                    child: Center(
+                        child: Text(
+                            day,
+                            style: TextStyle(fontWeight: FontWeight.bold, color: Colors.grey.shade500, fontSize: 12)
+                        )
+                    )
+                )
+            ).toList(),
+          ),
+          const SizedBox(height: 12),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),

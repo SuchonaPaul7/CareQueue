@@ -23,11 +23,9 @@ class HomeTabContent extends StatefulWidget {
 
 class _HomeTabContentState extends State<HomeTabContent> {
   final DashboardService _backend = DashboardService();
-  final PaymentService _paymentService = PaymentService();
-  final SupabaseClient _supabase = Supabase.instance.client;
 
   List<Map<String, dynamic>> _doctors = [];
-  Map<String, dynamic>? _myActiveAppointment;
+
   bool _isLoading = false;
   String _userName = "Patient";
 
@@ -38,7 +36,6 @@ class _HomeTabContentState extends State<HomeTabContent> {
     super.initState();
     _fetchPatientFullName();
     _fetchDoctors();
-    _fetchActiveAppointment();
   }
 
   Future<void> _fetchPatientFullName() async {
@@ -69,60 +66,6 @@ class _HomeTabContentState extends State<HomeTabContent> {
       debugPrint('Error fetching doctors: $e');
       if (mounted) setState(() => _isLoading = false);
     }
-  }
-
-  Future<void> _fetchActiveAppointment() async {
-    try {
-      final user = _supabase.auth.currentUser;
-      if (user == null) return;
-
-      final res = await _supabase
-          .from('appointments')
-          .select('*, doctors(*), doctor_schedules(*)')
-          .eq('patient_id', user.id)
-          .eq('status', 'pending')
-          .order('created_at', ascending: false)
-          .limit(1)
-          .maybeSingle();
-
-      if (mounted && res != null) {
-        setState(() {
-          _myActiveAppointment = res;
-        });
-        _listenToLiveUpdates(res['id'].toString());
-      }
-    } catch (e) {
-      debugPrint('Error fetching active appointment: $e');
-    }
-  }
-
-  void _listenToLiveUpdates(String id) {
-    _backend.streamAppointmentUpdates(id).listen((data) {
-      if (data.isNotEmpty && mounted) {
-        setState(() => _myActiveAppointment = data.first);
-      }
-    });
-  }
-
-  Future<void> _handleCancel() async {
-    if (_myActiveAppointment == null) return;
-    setState(() => _isLoading = true);
-    final done = await _paymentService.requestRefund(appointmentId: _myActiveAppointment!['id'].toString());
-
-    if (!mounted) return;
-    if (done) {
-      setState(() {
-        _myActiveAppointment = null;
-      });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Appointment Cancelled Successfully!'),
-          backgroundColor: Colors.red.shade600,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    }
-    setState(() => _isLoading = false);
   }
 
   void _openDoctorSelection() async {
@@ -368,7 +311,6 @@ class _HomeTabContentState extends State<HomeTabContent> {
                               );
                               if (needsRefresh == true) {
                                 _fetchPatientFullName();
-                                _fetchActiveAppointment();
                               }
                             },
                             isDark: isDark,

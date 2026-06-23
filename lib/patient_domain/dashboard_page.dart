@@ -35,7 +35,13 @@ class _DashboardPageState extends State<DashboardPage> {
         },
       ),
       SearchTabContent(preSelectedSpecialityId: _pendingSpecialityFilterId),
-      const ChatHelpTabContent(),
+      ChatHelpTabContent(
+        onBack: () {
+          setState(() {
+          _currentIndex = 0;
+          });
+        },
+      ),
       const SizedBox.shrink(),
       const ProfilePage(),
     ];
@@ -154,7 +160,11 @@ class _SearchTabContentState extends State<SearchTabContent> {
 
     if (_searchQuery.trim().isEmpty && _selectedSpecialityId == null) {
       results = await _backend.getAllDoctors();
-    } else {
+    }
+    else if (_searchQuery.trim().isEmpty && _selectedSpecialityId != null) {
+      results = await _backend.getAllDoctors(specialityId: _selectedSpecialityId);
+    }
+    else {
       results = await _backend.searchDoctors(
           _searchQuery,
           specialityId: _selectedSpecialityId
@@ -307,7 +317,8 @@ class _SearchTabContentState extends State<SearchTabContent> {
 }
 
 class ChatHelpTabContent extends StatefulWidget {
-  const ChatHelpTabContent({super.key});
+  final VoidCallback? onBack;
+  const ChatHelpTabContent({super.key, this.onBack});
 
   @override
   State<ChatHelpTabContent> createState() => _ChatHelpTabContentState();
@@ -403,7 +414,11 @@ class _ChatHelpTabContentState extends State<ChatHelpTabContent> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
           onPressed: () {
-            context.go('/patient');
+            if (widget.onBack != null) {
+              widget.onBack!();
+            } else if (context.canPop()) {
+              context.pop();
+            }
           },
         ),
         title: const Text(

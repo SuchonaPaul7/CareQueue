@@ -28,7 +28,6 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
   double _calculatedAvgRating = 0.0;
 
   static const _dayNames = ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
-  static const _shortDayNames = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 
   @override
   void initState() {
@@ -128,25 +127,7 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
     }
   }
 
-  String _formatActiveDaysShort(List<DoctorSchedule> schedules) {
-    if (schedules.isEmpty) return 'N/A';
-    final days = schedules.map((e) => e.dayOfWeek).toSet().toList()..sort();
-    List<String> groups = [];
-    int start = days.first;
-    int end = days.first;
 
-    for (int i = 1; i < days.length; i++) {
-      if (days[i] == end + 1) {
-        end = days[i];
-      } else {
-        groups.add(start == end ? _shortDayNames[start] : '${_shortDayNames[start]}-${_shortDayNames[end]}');
-        start = days[i];
-        end = days[i];
-      }
-    }
-    groups.add(start == end ? _shortDayNames[start] : '${_shortDayNames[start]}-${_shortDayNames[end]}');
-    return groups.join(', ');
-  }
 
   String _formatActiveDaysFull(List<DoctorSchedule> schedules) {
     if (schedules.isEmpty) return 'No active schedule';
@@ -208,7 +189,7 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                 elevation: 0,
                 backgroundColor: isDark ? const Color(0xFF1E293B) : AppTheme.primary,
                 leading: GestureDetector(
-                  onTap: () => context.go('/admin/doctors'),
+                  onTap: () => context.pop(),
                   child: Container(
                     margin: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
@@ -218,11 +199,12 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                     child: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 20),
                   ),
                 ),
+                // REPLACE YOUR ENTIRE SliverAppBar's "actions: [...]" WITH THIS:
                 actions: [
                   if (widget.isAdmin) ...[
                     IconButton(
                       icon: _AppBarActionIcon(icon: Icons.edit_rounded, color: Colors.white, isDark: isDark),
-                      onPressed: () => context.go('/admin/doctors/${widget.doctorId}/edit'),
+                      onPressed: () => context.push('/admin/doctors/${widget.doctorId}/edit'),
                     ),
                     IconButton(
                       icon: _AppBarActionIcon(icon: Icons.delete_outline_rounded, color: AppTheme.error, isDark: isDark),
@@ -343,12 +325,12 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                                 height: 54,
                                 child: ElevatedButton.icon(
                                   icon: const Icon(Icons.calendar_today_rounded, size: 18, color: Colors.white),
-                                  label: const Text('View Live Schedule', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+                                  label: const FittedBox(fit: BoxFit.scaleDown, child: Text('View Live Schedule', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white))),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: activeAccent,
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                                   ),
-                                  onPressed: () => context.go('/admin/schedule/${widget.doctorId}'),
+                                  onPressed: () => context.push('/admin/schedule/${widget.doctorId}'),
                                 ),
                               ),
                             ),
@@ -358,19 +340,20 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                                 height: 54,
                                 child: OutlinedButton.icon(
                                   icon: Icon(Icons.tune_rounded, size: 18, color: AppTheme.textPrimary),
-                                  label: Text('Modify Profile', style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.textPrimary)),
+                                  label: FittedBox(fit: BoxFit.scaleDown, child: Text('Modify Profile', style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.textPrimary))),
                                   style: OutlinedButton.styleFrom(
-                                    side: BorderSide(color: AppTheme.border, width: 1.5),
-                                    backgroundColor: isDark ? Colors.transparent : Colors.white,
-                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                  side: BorderSide(color: AppTheme.border, width: 1.5),
+                                  backgroundColor: isDark ? Colors.transparent : Colors.white,
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                                   ),
-                                  onPressed: () => context.go('/admin/doctors/${widget.doctorId}/edit'),
+                                  onPressed: () => context.push('/admin/doctors/${widget.doctorId}/edit'),
                                 ),
                               ),
                             ),
                           ],
                         ),
-                      ] else ...[
+                      ]
+                      else ...[
                         Row(
                           children: [
                             Expanded(

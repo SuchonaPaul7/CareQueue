@@ -134,7 +134,13 @@ class _PatientTokenPageState extends State<PatientTokenPage> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
-          onPressed: () {context.go('/patient');}
+          onPressed: () {
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/patient');
+            }
+          }
         ),
         title: const Text(
           'Live Queue Track',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 import '../../../../core/supabase_config.dart';
@@ -118,38 +119,52 @@ class _ScheduleScreenState extends State<ScheduleScreen> with SingleTickerProvid
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
                     child: Row(
-                      children: [
-                        Text('Schedule Manager', style: AppText.h2),
-                        const Spacer(),
-                        if (_selectedDoctor != null && !isPastDate)
-                          GestureDetector(
-                            onTap: () => _showGenerateSlotsDialog(_selectedDoctor!),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                              decoration: BoxDecoration(
-                                color: AppTheme.primary,
-                                borderRadius: BorderRadius.circular(12),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppTheme.primary.withOpacity(0.2),
-                                    blurRadius: 8,
-                                    offset: const Offset(0, 3),
-                                  )
-                                ],
-                              ),
-                              child: const Row(
-                                children: [
-                                  Icon(Icons.add_circle_outline_rounded, color: Colors.white, size: 14),
-                                  SizedBox(width: 6),
-                                  Text('Generate Slots', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
-                                ],
+                        children: [
+                          // --- SMART BACK BUTTON ---
+                          if (widget.doctorId != null) ...[
+                            GestureDetector(
+                              onTap: () => context.pop(),
+                              child: Container(
+                                padding: const EdgeInsets.all(8),
+                                margin: const EdgeInsets.only(right: 12),
+                                decoration: BoxDecoration(
+                                color: AppTheme.bgCard,
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(color: AppTheme.border),
+                                ),
+                                child: Icon(Icons.arrow_back_rounded, size: 20, color: AppTheme.textPrimary),
+                              )),
+                          ],
+                          Text('Schedule Manager', style: AppText.h2),
+                          const Spacer(),
+                          if (_selectedDoctor != null && !isPastDate)
+                            GestureDetector(
+                              onTap: () => _showGenerateSlotsDialog(_selectedDoctor!),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                decoration: BoxDecoration(
+                                  color: AppTheme.primary,
+                                  borderRadius: BorderRadius.circular(12),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppTheme.primary.withOpacity(0.2),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 3),
+                                    )
+                                  ],
+                                ),
+                                child: const Row(
+                                  children: [
+                                    Icon(Icons.add_circle_outline_rounded, color: Colors.white, size: 14),
+                                    SizedBox(width: 6),
+                                    Text('Generate', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                      ],
+                        ],
                     ),
                   ),
-
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
                     child: _doctors.isEmpty || _specialities.isEmpty

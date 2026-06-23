@@ -147,14 +147,31 @@ class DashboardService {
   Future<List<Map<String, dynamic>>> searchDoctors(String queryStr, {String? specialityId}) async {
     try {
       var query = _supabase.from('doctors').select('*, specialities(name)');
-      if (queryStr.trim().isNotEmpty) query = query.or('name.ilike.%$queryStr%,bio.ilike.%$queryStr%');
-      if (specialityId != null && specialityId.isNotEmpty) query = query.eq('speciality_id', specialityId);
-      final response = await query.order('name', ascending: true);
-      return List<Map<String, dynamic>>.from(response);
-    } catch (e) { return []; }
-  }
 
-  Future<Map<String, dynamic>?> getDoctorProfile(String doctorId) async {
+      if (specialityId != null && specialityId.isNotEmpty) {
+        query = query.eq('speciality_id', specialityId);
+      }
+
+      final response = await query.order('name', ascending: true);
+      List<Map<String, dynamic>> allDoctors = List<Map<String, dynamic>>.from(response);
+
+      if (queryStr.trim().isNotEmpty) {
+        final q = queryStr.trim().toLowerCase();
+
+        allDoctors = allDoctors.where((doc) {
+          final docName = (doc['name'] ?? '').toString().toLowerCase();
+          final specName = (doc['specialities']?['name'] ?? '').toString().toLowerCase();
+
+          return docName.contains(q) || specName.contains(q);
+        }).toList();
+      }
+
+      return allDoctors;
+    } catch (e) {
+      debugPrint('Search error: $e');
+      return [];
+    }
+  }  Future<Map<String, dynamic>?> getDoctorProfile(String doctorId) async {
     try {
       final response = await _supabase.from('doctors').select('*, specialities(name)').eq('id', doctorId).maybeSingle();
       return response;
