@@ -46,8 +46,8 @@ class _HomeTabContentState extends State<HomeTabContent> {
           _userName = profile.name.trim().isNotEmpty ? profile.name : "Patient";
         });
       }
-    } catch (e) {
-      debugPrint('Dashboard name fetch failed: $e');
+    } catch (e, stackTrace) {
+      debugPrint("Exception: $e");
     }
   }
 
@@ -327,7 +327,7 @@ class _HomeTabContentState extends State<HomeTabContent> {
                               );
                             },
                             isDark: isDark,
-                          ),                        ],
+                          ),],
                       ),
                       const SizedBox(height: 28),
 
@@ -385,7 +385,7 @@ class _HomeTabContentState extends State<HomeTabContent> {
                                   Text('Mount Adora Hospital Notice', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: isDark ? Colors.white : Colors.black)),
                                   const SizedBox(height: 4),
                                   Text(
-                                    'Cardiology OPD will be closed June 24. Emergency operations and critical support desks will remain open 24/7.',
+                                    'Cardiology Dept Doctors will be unable on June 24. Emergency operations and critical support desks will remain open 24/7.',
                                     style: TextStyle(fontSize: 11, height: 1.5, color: isDark ? Colors.grey.shade300 : Colors.grey.shade600),
                                   ),
                                 ],

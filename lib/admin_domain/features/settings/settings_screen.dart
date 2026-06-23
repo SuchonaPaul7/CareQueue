@@ -45,8 +45,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           });
         }
       }
-    } catch (e) {
-      debugPrint('Error loading administrator metadata profile records: $e');
+    } catch (e, stackTrace) {
+      debugPrint("Exception: $e");
     }
   }
 
@@ -157,7 +157,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     child: Text(
                       '$m min',
                       style: TextStyle(
-                        fontSize: 12, // Smaller text
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                         color: sel ? Colors.white : AppTheme.textSecondary,
                       ),

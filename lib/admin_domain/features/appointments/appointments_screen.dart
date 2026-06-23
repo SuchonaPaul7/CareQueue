@@ -67,8 +67,8 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
           _loading = false;
         });
       }
-    } catch (e) {
-      debugPrint("Appointments Load Error: $e");
+    } catch (e, stackTrace) {
+      debugPrint("Exception: $e");
       if (mounted) setState(() => _loading = false);
     }
   }

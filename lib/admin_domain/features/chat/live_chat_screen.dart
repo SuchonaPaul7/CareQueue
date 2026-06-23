@@ -46,7 +46,7 @@ class _LiveChatScreenState extends State<LiveChatScreen> {
         });
       }
     } catch (e) {
-      debugPrint('Inbox Error: $e');
+      debugPrint('Exception: $e');
       if (mounted) setState(() => _loading = false);
     }
   }

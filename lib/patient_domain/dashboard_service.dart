@@ -56,7 +56,6 @@ class DashboardService {
           .eq('doctor_id', doctorId);
 
       if (scheduleRes == null || (scheduleRes as List).isEmpty) {
-        debugPrint("DEBUG: No schedules found for doctor: $doctorId");
         return [];
       }
 
@@ -71,7 +70,6 @@ class DashboardService {
           .eq('slot_date', dateString)
           .order('start_time', ascending: true);
 
-      debugPrint("DEBUG: Total slots found in DB for $dateString: ${(response as List).length}");
 
       final bookedAppointments = await _supabase
           .from('appointments')
@@ -96,7 +94,6 @@ class DashboardService {
           if (appt['reservation_expires_at'] != null) {
             final expiry = DateTime.parse(appt['reservation_expires_at'].toString());
             if (now.isAfter(expiry)) {
-              debugPrint("TIMED OUT: Pending slot $slotId reservation expired at $expiry. Releasing back to public pool.");
               continue;
             }
           }

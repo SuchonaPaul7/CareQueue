@@ -54,7 +54,6 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
         });
       }
     } catch (e) {
-      debugPrint('Error fetching reviews feed timeline roster: $e');
       if (mounted) setState(() => _loading = false);
     }
   }

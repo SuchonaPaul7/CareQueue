@@ -1,7 +1,7 @@
 import 'patient_token_page.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:go_router/go_router.dart'; // ✅ Added GoRouter import
+import 'package:go_router/go_router.dart';
 import 'dashboard_service.dart';
 import 'profile_page.dart';
 import 'home_tab_content.dart';
@@ -364,7 +364,7 @@ class _ChatHelpTabContentState extends State<ChatHelpTabContent> {
         });
       }
     } catch (e) {
-      debugPrint('Error resolving support ID: $e');
+      debugPrint('Error: $e');
     }
   }
 

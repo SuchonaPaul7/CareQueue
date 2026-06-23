@@ -72,7 +72,7 @@ class _ProfilePageState extends State<ProfilePage> {
         });
       }
     } catch (e) {
-      debugPrint('Ledger execution error context: $e');
+      debugPrint('Error: $e');
     }
   }
 

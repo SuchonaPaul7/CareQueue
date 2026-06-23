@@ -47,17 +47,14 @@ class _PatientDoctorProfileScreenState extends State<PatientDoctorProfileScreen>
     try {
       setState(() => _isLoading = true);
 
-      // 1. Fetch Doctor and Education
       final docData = await _supabase
           .from('doctors')
           .select('*, specialities(name), doctor_education(*)')
           .eq('id', widget.doctorId)
           .maybeSingle();
 
-      // 2. Fetch Reviews
       final reviewData = await _reviewService.getDoctorReviews(widget.doctorId);
 
-      // 3. EXPLICITLY Fetch Schedules
       final scheduleData = await _supabase
           .from('doctor_schedules')
           .select('*')

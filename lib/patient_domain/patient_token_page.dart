@@ -58,8 +58,9 @@ class _PatientTokenPageState extends State<PatientTokenPage> {
           _fetching = false;
         });
       }
-    } catch (e) {
-      debugPrint("Live Queue Tracking Fetch Error: $e");
+    }
+    catch (e, stackTrace) {
+      debugPrint("Exception: $e");
       if (mounted) setState(() => _fetching = false);
     }
   }

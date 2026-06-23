@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-// --- SHARED CORE CONFIGS ---
 import '../patient_domain/dashboard_page.dart';
 import 'supabase_config.dart';
-import 'splash_screen.dart'; // ✅ Lives right next to this router file
+import 'splash_screen.dart';
 
-// --- ADMIN THEME & NAVIGATION SKELETON ---
 import '../admin_domain/core/theme.dart' as AdminTheme;
 import '../admin_domain/shared/widgets/main_scaffold.dart';
 
-// --- ADMIN SIDE SCREENS ---
 
 import '../admin_domain/features/dashboard/dashboard_screen.dart';
 import '../admin_domain/features/appointments/appointments_screen.dart';
@@ -22,11 +19,9 @@ import '../admin_domain/features/reviews/reviews_screen.dart';
 import '../admin_domain/features/settings/settings_screen.dart';
 import '../admin_domain/features/chat/live_chat_screen.dart';
 
-// --- PATIENT THEME & NAVIGATION SKELETON ---
 import '../patient_domain/patient_theme.dart' as PatientTheme;
 import '../patient_domain/home_tab_content.dart';
 
-// --- PATIENT SIDE SCREENS ---
 import '../patient_domain/login_page.dart';
 import '../patient_domain/signup_page.dart';
 import '../patient_domain/setting_page.dart';
@@ -37,7 +32,6 @@ import '../patient_domain/book_slot_page.dart';
 import '../patient_domain/payment_page.dart';
 import '../patient_domain/appointment_history_page.dart';
 
-// --- ROLE AUTH REDIRECT LOGIC CONTROLLER ---
 bool get _isLoggedIn => SupabaseConfig.auth.currentSession != null;
 
 String _getUserRole() {
@@ -54,7 +48,7 @@ final GoRouter appRouter = GoRouter(
     final onSignupPage = state.matchedLocation == '/signup';
 
     if (!_isLoggedIn) {
-      if (!onSplashPage && !onLoginPage && !onSignupPage) return '/login'; //
+      if (!onSplashPage && !onLoginPage && !onSignupPage) return '/login';
       return null;
     }
 

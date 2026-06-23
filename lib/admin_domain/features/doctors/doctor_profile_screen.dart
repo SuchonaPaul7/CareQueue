@@ -79,8 +79,8 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
           _loading = false;
         });
       }
-    } catch (e) {
-      debugPrint("Error loading profile: $e");
+    } catch (e, stackTrace) {
+      debugPrint("Exception: $e");
       if (mounted) setState(() => _loading = false);
     }
   }
@@ -114,16 +114,6 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
       } catch (e) {
         if (!mounted) return;
       }
-    }
-  }
-
-  String _formatTime(String time24) {
-    try {
-      final parts = time24.split(':');
-      final dt = DateTime(2000, 1, 1, int.parse(parts[0]), int.parse(parts[1]));
-      return DateFormat('h:mm a').format(dt);
-    } catch (_) {
-      return time24;
     }
   }
 
@@ -199,7 +189,6 @@ class _DoctorProfileScreenState extends State<DoctorProfileScreen> {
                     child: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 20),
                   ),
                 ),
-                // REPLACE YOUR ENTIRE SliverAppBar's "actions: [...]" WITH THIS:
                 actions: [
                   if (widget.isAdmin) ...[
                     IconButton(

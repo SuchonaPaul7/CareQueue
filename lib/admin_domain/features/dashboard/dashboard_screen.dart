@@ -42,7 +42,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
           .order('created_at', ascending: false)
           .limit(6) as List;
 
-      debugPrint('DEBUG: Recent Bookings fetched ${recentRes.length} items.');
 
       if (mounted) {
         setState(() {

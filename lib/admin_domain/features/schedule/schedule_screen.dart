@@ -83,8 +83,8 @@ class _ScheduleScreenState extends State<ScheduleScreen> with SingleTickerProvid
           }
         });
       }
-    } catch (e) {
-      debugPrint('Error loading doctors schedule roster metadata: $e');
+    } catch (e, stackTrace) {
+      debugPrint("Exception: $e");
     }
   }
 
@@ -120,7 +120,6 @@ class _ScheduleScreenState extends State<ScheduleScreen> with SingleTickerProvid
                     padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
                     child: Row(
                         children: [
-                          // --- SMART BACK BUTTON ---
                           if (widget.doctorId != null) ...[
                             GestureDetector(
                               onTap: () => context.pop(),
@@ -680,7 +679,7 @@ class _DayScheduleTileState extends State<_DayScheduleTile> {
       );
       widget.onSaved();
     } catch (e) {
-      debugPrint('Database Schedule Upsert Context Exception Error: $e');
+      debugPrint('Exception: $e');
     }
   }
 
